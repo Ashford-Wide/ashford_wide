@@ -43,6 +43,10 @@ Buy tickets online until 3rd December and at our Christmas Market on 2nd Decembe
 
 For more information, and to buy your fundraiser tickets, visit our [Christmas Fundraiser page](/christmas-fundraiser/).
 
+## Christmas Tree
+
+A big thank you to [Walton Meats Butchers](https://www.waltonmeats.co.uk/), [Boyce Care](https://www.boycecare.co.uk/), [Walk On The Wildside Reptile & Aquatic](https://www.facebook.com/p/Walk-On-The-Wildside-Reptile-Aquatic-Ashford-61571447263954/) and [Ashwells Associates Limited](https://www.ashwells.net/) for their generous sponsorship of our town tree.
+
 ## Donate
 
 Ashford Wide is a non-profit community group. If you would like to help support us to run events like the Christmas Market, putting up a Christmas tree in Ashford, and making sure that there are Christmas lights bringing a warm glow to the dark evenings, consider donating:
