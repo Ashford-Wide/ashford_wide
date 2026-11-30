@@ -6,10 +6,24 @@
 <script>
 (function () {
   var map = L.map('christmas-market-map');
+  // Stall pitches are only ~3 m across, so allow zooming past OSM's native z19 (tiles are upscaled)
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    maxZoom: 19
+    maxNativeZoom: 19,
+    maxZoom: 21
   }).addTo(map);
+
+  // Names come from the data file, so escape them before building HTML
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  // Zones may carry their own colour (from the Event Site Planner export); otherwise use the site green
+  function zoneColour(p) {
+    return /^#[0-9a-f]{6}$/i.test(p.fill || '') ? p.fill : '#287d3d';
+  }
+
   fetch('/geojson/christmas.geojson')
     .then(function (r) { return r.json(); })
     .then(function (data) {
@@ -20,33 +34,43 @@
         },
         // Points with an "emoji" property get that emoji as their icon; anything else falls back to Leaflet's default pin
         pointToLayer: function (feature, latlng) {
-          var emoji = feature.properties.emoji;
-          if (!emoji) {
-            return L.marker(latlng, { title: feature.properties.name });
+          var p = feature.properties;
+          if (!p.emoji) {
+            return L.marker(latlng, { title: p.name });
           }
           return L.marker(latlng, {
-            title: feature.properties.name,
-            alt: feature.properties.name,
+            title: p.name,
+            alt: p.name,
             icon: L.divIcon({
               className: 'text-[32px] leading-none text-center',
-              html: '<span role="img" aria-label="' + feature.properties.name + '">' + emoji + '</span>',
+              html: '<span role="img" aria-label="' + esc(p.name) + '">' + esc(p.emoji) + '</span>',
               iconSize: [36, 36],
               iconAnchor: [18, 32],
               popupAnchor: [0, -28]
             })
           });
         },
-        style: function () {
-          return {
-            color: '#287d3d',
-            weight: 3,
-            opacity: 0.9,
-            fillColor: '#287d3d',
-            fillOpacity: 0.3
-          };
+        // Stall pitches (kind "pitch") are small outlined rectangles, orange if cooking; zones are shaded in their colour
+        style: function (feature) {
+          var p = feature.properties;
+          if (p.kind === 'pitch') {
+            return { color: '#212529', weight: 1, opacity: 1, fillColor: p.cooking ? '#ffc999' : '#ffffff', fillOpacity: 0.95 };
+          }
+          var c = zoneColour(p);
+          return { color: c, weight: 3, opacity: 0.9, fillColor: c, fillOpacity: 0.3 };
         },
+        // Stall popups also list category, "Hot food" (so cooking isn't shown by colour alone) and zone
         onEachFeature: function (feature, layer) {
-          layer.bindPopup('<strong>' + feature.properties.name + '</strong>');
+          var p = feature.properties;
+          var html = '<strong>' + esc(p.name) + '</strong>';
+          if (p.kind === 'pitch') {
+            var details = [];
+            if (p.category) details.push(esc(p.category));
+            if (p.cooking) details.push('Hot food');
+            if (p.zone) details.push(esc(p.zone));
+            if (details.length) html += '<br>' + details.join(' · ');
+          }
+          layer.bindPopup(html);
         }
       }).addTo(map);
       map.fitBounds(layer.getBounds(), { padding: [20, 20] });
