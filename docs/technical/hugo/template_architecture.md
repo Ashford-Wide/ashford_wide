@@ -77,7 +77,7 @@ Full reference: [Hugo shortcodes](https://gohugo.io/shortcodes/) · [Custom shor
 | `shortcodes/carousel.html` | Image carousel/slider |
 | `shortcodes/flag-grid.html` | Grid of sponsored St George's flags (town-flags page) |
 | `shortcodes/aed-map.html` | Leaflet map of defibrillator locations, reads `static/geojson/aed.geojson` |
-| `shortcodes/christmas-market-map.html` | Leaflet map of the Christmas Market zones, reads `static/geojson/christmas.geojson` (shaded polygons plus point markers — points with an `emoji` property show that emoji, other points a default pin; popup shows each feature's `name`; unnamed features are skipped) |
+| `shortcodes/christmas-market-map.html` | Leaflet map of the Christmas Market, reads `static/geojson/christmas.geojson` (normally the Event Site Planner's website export). Zones are shaded in their `fill` colour when it's a valid `#rrggbb`, else site green `#287d3d`; features with `kind: "pitch"` are drawn as white outlined stall rectangles (orange `#ffc999` if `cooking`); points with an `emoji` property show that emoji, other points a default pin. Popups show the escaped `name`, plus category / "Hot food" / zone for stalls; unnamed features are skipped. Tiles upscale past z19 to z21 so 3 m stalls are tappable. Files without `kind`/`fill` (hand-made in geojson.io) render as before |
 | `shortcodes/pin-map.html` | Leaflet pin/marker map (used for the virtual poppy wall, reads `static/geojson/poppies-2025.geojson`) |
 | `shortcodes/road-closure-map.html` | Leaflet map of Remembrance Sunday road closures — see [docs/technical/remembrance_map.md](../remembrance_map.md) |
 | `shortcodes/location-pin.html` | Small inline map-pin icon linking to a Google Maps Place ID |
