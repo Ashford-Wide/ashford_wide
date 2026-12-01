@@ -18,7 +18,7 @@ Cloudflare Pages runs the Hugo build itself, so there is no build step in GitHub
 | Root directory | *(leave blank)* |
 | Build cache | Enabled (**Settings → Build → Build cache**) |
 
-The site targets **Hugo v0.170.0**. That version is recorded in `.hugo-version` and pinned in the accessibility CI workflow (`.github/workflows/a11y.yml`). Set the `HUGO_VERSION` environment variable to `0.170.0` in the Cloudflare Pages dashboard (**Settings → Variables and Secrets**) so production builds use the same version. Without it, Cloudflare uses its build image's default Hugo version, which may differ. When upgrading Hugo, update all three places together.
+The site targets **Hugo v0.171.0**. That version is recorded in `.hugo-version` and pinned in the accessibility CI workflow (`.github/workflows/a11y.yml`). Set the `HUGO_VERSION` environment variable to `0.171.0` in the Cloudflare Pages dashboard (**Settings → Variables and Secrets**) so production builds use the same version. Without it, Cloudflare uses its build image's default Hugo version, which may differ. When upgrading Hugo, update all three places together.
 
 Since v0.170.0, Hugo ships as a single standard binary with no separate "extended" edition. This site doesn't use Sass, so nothing else needs to change.
 
