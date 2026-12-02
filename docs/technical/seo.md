@@ -175,6 +175,63 @@ Since content already originates as markdown (`content/**/*.md`), the site publi
 - `static/_headers` also adds `Link: <https://www.ashfordwide.com/<path>/>; rel="canonical"` to every `/<path>/index.md`, using Cloudflare's `:splat` placeholder. Search engines then treat the HTML page as the original and don't index the markdown copy as a duplicate.
 - `layouts/robots.txt` already advertises `Content-Signal: ai-train=yes, ai-input=yes`, so no change was needed there to permit agent access.
 
+### `/llms.txt` contents
+
+`layouts/index.llms.txt` is written for agents that read only this file. It includes:
+
+- **Key facts:** location, what Ashford Wide does, funding, founding year, company number and contact. These come from `hugo.toml` params where they exist. The location line says "Not Ashford in Kent" on purpose.
+- **Upcoming events in full:** date, time, location, description and any cancelled or postponed status. These refresh with the daily rebuild.
+- **Links:** the calendar feed, a fixed list of key pages, and the Remembrance section's pages. A page that's a draft or missing is skipped.
+- **Search:** how to use the agent search endpoint.
+- **`## Optional`:** the events and news indexes and the 10 latest news articles. In the llms.txt format, agents may skip this section when short of context.
+
+The key pages list and the "What we do" line are hard-coded in the template. Update them when the site's main pages change.
+
+### Event status in markdown
+
+Event markdown (`events/single.md`, `events/list.md`, `/llms.txt`) states each event's status, so agents don't have to work it out from the date. Search results include past events, so this matters. `layouts/partials/event-status.html` works out the status, using the same cutoff as the HTML events list:
+
+| Front matter / date | Status shown |
+|---|---|
+| `cancelled: true` or `eventStatus: EventCancelled` | Cancelled |
+| `eventStatus: EventPostponed` | Postponed (new date to be confirmed) |
+| `eventStatus: EventRescheduled`, still upcoming | Upcoming (rescheduled — the date shown is the new date) |
+| `eventStatus: EventMovedOnline`, still upcoming | Upcoming (moved online) |
+| Date later than 24 hours before the build | Upcoming |
+| Otherwise | Finished (this event has already taken place) |
+
+Status is fixed at build time, so the daily rebuild ([deployment.md](deployment.md)) moves events from Upcoming to Finished.
+
+### Serving markdown on `Accept: text/markdown`
+
+Some agents request pages with `Accept: text/markdown`. Pages can't vary its response by request header, so a **Cloudflare URL Rewrite Rule** (zone `ashfordwide.com` → **Rules → Transform Rules → URL Rewrite**) serves the static `.md` file instead. This is dashboard configuration, not something in this repo. Create two rules, in this order:
+
+1. **Markdown for agents — pages**
+   - *When incoming requests match* (custom expression):
+     ```
+     any(http.request.headers["accept"][*] contains "text/markdown")
+     and ends_with(http.request.uri.path, "/")
+     and http.request.uri.path ne "/"
+     and not starts_with(http.request.uri.path, "/admin/")
+     and not starts_with(http.request.uri.path, "/news/page/")
+     ```
+   - *Path* → Rewrite to → Dynamic: `concat(http.request.uri.path, "index.md")`
+   - *Query* → Preserve
+2. **Markdown for agents — homepage**
+   - *When incoming requests match*: `any(http.request.headers["accept"][*] contains "text/markdown") and http.request.uri.path eq "/"`
+   - *Path* → Rewrite to → Static: `/llms.txt`
+   - *Query* → Preserve
+
+The exclusions cover the only HTML pages with no `.md` version: `/admin/` and the news pagination pages. Browsers never send `text/markdown` in `Accept`, so ordinary visitors are unaffected. `static/_headers` sets `Vary: Accept` on every response so other caches key on the header. Cloudflare's own cache keys on the rewritten path, so it doesn't need this.
+
+To check it's working:
+
+```
+curl -sI -H "Accept: text/markdown" https://www.ashfordwide.com/about/ | grep -i "content-type\|link"
+```
+
+The response should show `text/markdown` and the canonical `Link` header. Once the rules are live, add a sentence about `Accept: text/markdown` to the introduction in `layouts/index.llms.txt`. It was left out so the file doesn't promise something that isn't set up.
+
 ### Content and shortcode handling
 
 The markdown templates use `.RawContent` (the literal markdown source) rather than `.Content` (which is always HTML, regardless of output format). Because `.RawContent` skips shortcode rendering, `{{< shortcode >}}` calls would otherwise appear as literal, unevaluated syntax. `layouts/partials/markdown-body.md` handles this with a series of regexp substitutions before any `.md` template outputs the body:
@@ -203,6 +260,19 @@ Link: </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="described
 - `rel="api-catalog"` points at the [RFC 9727](https://www.rfc-editor.org/rfc/rfc9727) API catalog at `/.well-known/api-catalog` — see `static/.well-known/api-catalog`. Its only `item` is the `/.well-known/search` endpoint provided by [Search for Agents](#search-for-agents-well-knownsearch); keep the catalog in sync if that feature is ever turned off.
 - `rel="describedby"` points at `/llms.txt`, the same markdown index described above.
 - `service-desc`/`service-doc` (also registered relation types for this use case) are intentionally not used — they describe an actual API specification/documentation, and this site doesn't publish one.
+
+## Events calendar feed (`/events/calendar.ics`)
+
+Every event, past and upcoming, is published as an [iCalendar (RFC 5545)](https://www.rfc-editor.org/rfc/rfc5545) feed. People can subscribe to it in calendar apps, and agents and listings sites can read it without parsing pages.
+
+- `hugo.toml` overrides Hugo's built-in `calendar` output format, setting `baseName = "calendar"` and `protocol = "https://"`. Without the protocol override, `.Permalink` gives `webcal://`.
+- It's enabled only on the events section, through `outputs` in `content/events/_index.md`. That file isn't edited in the CMS.
+- The template is `layouts/events/list.calendar.ics`. `partials/ics-escape.html` escapes text, and `partials/ics-fold.html` folds lines at 75 bytes without splitting a UTF-8 character. Lines are joined with CRLF as the spec requires.
+- Times in front matter are UK local and are converted to UTC (`Z`), which handles BST/GMT without a `VTIMEZONE` block. An event without a valid `startTime` becomes an all-day event. An `endTime` at or before `startTime` is taken to mean the next day.
+- `UID` comes from the page path (e.g. `events-christmas-market-2026@www.ashfordwide.com`). Renaming an event file changes its UID, so subscribers see it as a new event.
+- `STATUS` comes from `event-status.html`: `CANCELLED` (and the summary gets a "CANCELLED:" prefix), `TENTATIVE` for postponed, otherwise `CONFIRMED`.
+- `LOCATION` gets ", Ashford" and ", Surrey" added when they're missing, so calendar apps and map lookups don't place events in Ashford, Kent.
+- The feed is linked from `<link rel="alternate" type="text/calendar">` on the homepage and events pages, from `/events/index.md`, and from `/llms.txt`. `static/_headers` sets `Content-Type: text/calendar`.
 
 ## Search for agents (`/.well-known/search`)
 
