@@ -6,6 +6,8 @@ endTime: "12:00"
 location: "Thomas Knyvett College"
 placeId: "ChIJVemU6VdxdkgRjXqD0NsBJV4"
 description: "Spring into action and lace up your running shoes to join the Ashford Wide 3K Fun Run!"
+freeEvent: true
+performer: true
 ---
 
 Spring into action and lace up your running shoes to join the Ashford Wide 3K Fun Run!
