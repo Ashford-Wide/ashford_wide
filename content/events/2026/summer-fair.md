@@ -11,6 +11,8 @@ organiserUrl: https://www.ashfordwide.com/
 description: Join us for our first Summer Fair around the National Year of Reading with our sponsors Boyce Care!
 image: /images/events/summer-fair-2026.png
 imageAspect: ''
+freeEvent: true
+performer: true
 ---
 
 Join Ashford Wide, Boyce Care, [Walk on the Wildside](https://walkonthewildsidelb.co.uk/), Lincoln Jopp MP, Cllr Harry Boparai, and other community friends for the Ashford Summer Fair.
