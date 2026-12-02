@@ -62,5 +62,20 @@
     "url" .Permalink
   -}}
   {{- $event = merge $event (dict "offers" $offer) -}}
+{{- else if .Params.tickets -}}
+  {{- $offers := slice -}}
+  {{- range .Params.tickets -}}
+    {{- $offer := dict
+      "@type" "Offer"
+      "price" (printf "%.2f" (float .price))
+      "priceCurrency" "GBP"
+      "availability" "https://schema.org/InStock"
+      "validFrom" ($.PublishDate.Format "2006-01-02")
+      "url" (or $.Params.ticketUrl $.Permalink)
+    -}}
+    {{- with .name -}}{{- $offer = merge $offer (dict "name" .) -}}{{- end -}}
+    {{- $offers = $offers | append $offer -}}
+  {{- end -}}
+  {{- $event = merge $event (dict "offers" $offers) -}}
 {{- end -}}
 <script type="application/ld+json">{{ $event | jsonify | safeJS }}</script>
