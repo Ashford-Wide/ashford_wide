@@ -8,6 +8,8 @@ endTime: "12:00"
 location: "Old Town Square, Ashford"
 placeId: "ChIJb9wmtv5zdkgRzbOiWSKsgak"
 description: "Plant Swap in the sun run by Ashford Horticultural"
+freeEvent: true
+performer: true
 ---
 
 Plant Swap in the sun run by Ashford Horticultural.
