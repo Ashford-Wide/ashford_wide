@@ -6,6 +6,8 @@ endTime: "14:00"
 location: Energie Fitness Ashford
 placeId: "ChIJL4Pg8bhzdkgRKHJZ2Zcvno0"
 description: Join us for a cup of tea or and a scone to celebrate the King's Coronation as a community
+freeEvent: true
+performer: true
 ---
 
 Join us for a cup of tea or and a scone to celebrate the King's Coronation as a community.
