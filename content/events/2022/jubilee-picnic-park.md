@@ -6,6 +6,8 @@ endTime: "17:00"
 location: "Ashford Recreation Ground, Clockhouse Land"
 placeId: "ChIJW0gDfQRzdkgRDwv9vDJo0Uk"
 description: "Ashford Wide are proud to present our Picnic in the Park, to celebrate Queen Elizabeth’s Platinum Jubilee"
+freeEvent: true
+performer: true
 ---
 
 Ashford Wide are proud to present our Picnic in the Park, to celebrate Queen Elizabeth’s Platinum Jubilee.
