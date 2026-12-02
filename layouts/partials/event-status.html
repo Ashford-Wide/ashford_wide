@@ -1,0 +1,26 @@
+{{- /*
+  Returns dict(upcoming, label, ics) for an event page.
+  - upcoming: uses the same build-time cutoff as events/list.html, so an
+    event counts as upcoming until the daily rebuild the day after it.
+  - label: plain-English status for markdown/llms.txt output.
+  - ics: iCalendar STATUS value (CONFIRMED, TENTATIVE or CANCELLED).
+  `cancelled: true` wins over `eventStatus`, matching jsonld/event.html.
+*/ -}}
+{{- $upcoming := gt .Date (now.AddDate 0 0 -1) -}}
+{{- $status := or .Params.eventStatus "EventScheduled" -}}
+{{- if .Params.cancelled }}{{ $status = "EventCancelled" }}{{ end -}}
+
+{{- $label := cond $upcoming "Upcoming" "Finished (this event has already taken place)" -}}
+{{- $ics := "CONFIRMED" -}}
+{{- if eq $status "EventCancelled" -}}
+  {{- $label = "Cancelled" -}}
+  {{- $ics = "CANCELLED" -}}
+{{- else if eq $status "EventPostponed" -}}
+  {{- $label = "Postponed (new date to be confirmed)" -}}
+  {{- $ics = "TENTATIVE" -}}
+{{- else if and $upcoming (eq $status "EventRescheduled") -}}
+  {{- $label = "Upcoming (rescheduled — the date shown is the new date)" -}}
+{{- else if and $upcoming (eq $status "EventMovedOnline") -}}
+  {{- $label = "Upcoming (moved online)" -}}
+{{- end -}}
+{{- return (dict "upcoming" $upcoming "label" $label "ics" $ics) -}}
