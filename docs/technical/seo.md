@@ -204,10 +204,10 @@ Status is fixed at build time, so the daily rebuild ([deployment.md](deployment.
 
 ### Serving markdown on `Accept: text/markdown`
 
-Some agents request pages with `Accept: text/markdown`. Pages can't vary its response by request header, so a **Cloudflare URL Rewrite Rule** (zone `ashfordwide.com` → **Rules → Transform Rules → URL Rewrite**) serves the static `.md` file instead. This is dashboard configuration, not something in this repo. Create two rules, in this order:
+Some agents request pages with `Accept: text/markdown`. Pages can't vary its response by request header, so a **Cloudflare URL Rewrite Rule** serves the static `.md` file instead. This is dashboard configuration, not something in this repo. In the `ashfordwide.com` zone, go to **Rules → Overview → Create rule → URL Rewrite Rule** and create the two rules below. They can't both match one request, so their order doesn't matter.
 
 1. **Markdown for agents — pages**
-   - *When incoming requests match* (custom expression):
+   - *If incoming requests match* → **Custom filter expression** → **Edit expression**:
      ```
      any(http.request.headers["accept"][*] contains "text/markdown")
      and ends_with(http.request.uri.path, "/")
@@ -218,7 +218,7 @@ Some agents request pages with `Accept: text/markdown`. Pages can't vary its res
    - *Path* → Rewrite to → Dynamic: `concat(http.request.uri.path, "index.md")`
    - *Query* → Preserve
 2. **Markdown for agents — homepage**
-   - *When incoming requests match*: `any(http.request.headers["accept"][*] contains "text/markdown") and http.request.uri.path eq "/"`
+   - *If incoming requests match* → **Custom filter expression**: `any(http.request.headers["accept"][*] contains "text/markdown") and http.request.uri.path eq "/"`
    - *Path* → Rewrite to → Static: `/llms.txt`
    - *Query* → Preserve
 
@@ -230,7 +230,7 @@ To check it's working:
 curl -sI -H "Accept: text/markdown" https://www.ashfordwide.com/about/ | grep -i "content-type\|link"
 ```
 
-The response should show `text/markdown` and the canonical `Link` header. Once the rules are live, add a sentence about `Accept: text/markdown` to the introduction in `layouts/index.llms.txt`. It was left out so the file doesn't promise something that isn't set up.
+The response should show `text/markdown`, the canonical `Link` header and `Vary: Accept`. The introduction in `layouts/index.llms.txt` tells agents about this behaviour. If the rules are ever removed, take that sentence out too.
 
 ### Content and shortcode handling
 
