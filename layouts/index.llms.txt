@@ -17,7 +17,7 @@
 
 > {{ .Site.Params.description }}. {{ .Site.Title }} is a non-profit community organisation in Ashford, Surrey, England (Borough of Spelthorne, TW15), bringing together residents, businesses, community groups and town events.
 
-Every page below has an HTML version at the same path without `index.md`. All times are UK local time.
+Every page below has an HTML version at the same path without `index.md`. Requesting an HTML URL with `Accept: text/markdown` returns the markdown version instead. All times are UK local time.
 
 ## Key facts
 
