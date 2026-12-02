@@ -8,6 +8,8 @@ endTime: "12:00"
 location: "Ashford Baptist Church"
 placeId: "ChIJM1ghw1RxdkgRvHav7GUCS60"
 description: "Ashford Residents Association's April meeting"
+freeEvent: true
+performer: true
 ---
 
 ## What's happening
