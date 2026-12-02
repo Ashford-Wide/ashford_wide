@@ -6,11 +6,14 @@ Two or three JSON-LD blocks are output per page:
 
 | Partial | Output on | Type |
 |---------|-----------|------|
-| `partials/jsonld/org.html` | Every page (via `head.html`) | [`Organization`](https://schema.org/Organization) |
+| `partials/jsonld/org.html` | Homepage only (via `head.html`) | [`Organization`](https://schema.org/Organization) |
 | `partials/jsonld/article.html` | News single pages (via `head_extra` in `news/single.html`) | [`Article`](https://schema.org/Article) |
 | `partials/jsonld/event.html` | Event single pages (via `head_extra`) | [`Event`](https://schema.org/Event) |
 | `partials/jsonld/webpage.html` | Default single pages, business member pages, and the virtual poppy wall (via `head_extra`) | [`WebPage`](https://schema.org/WebPage) |
+| `partials/jsonld/breadcrumb.html` | Every page and section except the homepage and 404 (via `head.html`) | [`BreadcrumbList`](https://schema.org/BreadcrumbList) |
 | `partials/jsonld/business-directory.html` | The business directory page | [`CollectionPage`](https://schema.org/CollectionPage) / [`ItemList`](https://schema.org/ItemList) of [`LocalBusiness`](https://schema.org/LocalBusiness) |
+
+The breadcrumb trail is schema only; no breadcrumbs are shown on the page. It runs Home › section › page, built from `.Ancestors`. Ancestors with no URL are skipped, which leaves out the `content/events/<year>/` and `content/news/<year>/` folders (they're set to `render: never`). On `/news/page/2/` etc. the trail is Home › News.
 
 > [!NOTE]
 > A fifth file, `partials/jsonld/closures.html`, exists in the repo but isn't called from any template — it's dead code from an earlier version of the road closures page. See [docs/technical/known_gaps_future_work.md](known_gaps_future_work.md).
@@ -135,6 +138,12 @@ The SUPPORT US button is annotated with HTML microdata using [Schema.org `Donate
 
 All pages output [Open Graph](https://ogp.me/) and [Twitter/X Card](https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/abouts-cards) meta tags via `layouts/partials/opengraph.html`, included from `head.html`.
 
+### Titles and canonical URLs
+
+`layouts/partials/seo-meta.html` returns the page title and canonical URL. Both `head.html` (`<title>`, `rel="canonical"`) and `opengraph.html` (`og:title`, `og:url`) use it. On paginated news pages (`/news/page/2/` onwards) the canonical points at that page rather than `/news/`, and the title gains "– Page N", so each page is indexed separately.
+
+The paginator comes from `layouts/partials/news-paginator.html`. Both `news/list.html` and `seo-meta.html` call it, because `head.html` renders before the list template and Hugo errors if two different paginators are built for one page. Change the news query in that partial only.
+
 ### Image priority
 
 1. Page-level `image:` frontmatter param (news/events)
@@ -144,6 +153,10 @@ All pages output [Open Graph](https://ogp.me/) and [Twitter/X Card](https://deve
 
 - `article` — news pages (also outputs `article:published_time` and `article:author`)
 - `website` — all other pages
+
+### Image dimensions
+
+`og:image:width` and `og:image:height` come from `layouts/partials/og-image.html`. It processes the image the same way `image.html` does for social images (JPEG, capped at 2000px wide), so both resolve to the same generated file. The tags are left out if the image isn't a Hugo asset under `assets/`.
 
 **`twitter:card`** is set to `summary_large_image` when an image is available, otherwise `summary`.
 
@@ -159,6 +172,7 @@ Since content already originates as markdown (`content/**/*.md`), the site publi
 - Every content page gets a `.md` sibling next to its `index.html` (e.g. `/news/some-post/index.md`), built from templates in `layouts/**/*.md` that mirror the existing `.html` layout structure (`_default/single.md`, `news/single.md`, `events/single.md`, etc.).
 - `layouts/partials/head.html` links each page's markdown alternate via `<link rel="alternate" type="text/markdown">`; the home page links `/llms.txt` instead.
 - `static/_headers` sets `Content-Type: text/markdown; charset=utf-8` explicitly for `.md` files and `/llms.txt`, as a safety net alongside Cloudflare's own mime-type inference.
+- `static/_headers` also adds `Link: <https://www.ashfordwide.com/<path>/>; rel="canonical"` to every `/<path>/index.md`, using Cloudflare's `:splat` placeholder. Search engines then treat the HTML page as the original and don't index the markdown copy as a duplicate.
 - `layouts/robots.txt` already advertises `Content-Signal: ai-train=yes, ai-input=yes`, so no change was needed there to permit agent access.
 
 ### Content and shortcode handling
