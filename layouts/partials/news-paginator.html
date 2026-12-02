@@ -1,0 +1,3 @@
+{{- /* The news list paginator. Called from news/list.html and seo-meta.html;
+  both must pass identical pages or Hugo errors, so keep the query here. */ -}}
+{{- return (.Paginate (where .Site.RegularPages "Section" "news").ByDate.Reverse) -}}
