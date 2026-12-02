@@ -8,6 +8,11 @@
 /*.md
   Content-Type: text/markdown; charset=utf-8
 
+# Markdown alternates (/<path>/index.md) point search engines at the HTML page
+# so they aren't indexed as duplicates. :splat is the matched <path>.
+/*/index.md
+  Link: <https://www.ashfordwide.com/:splat/>; rel="canonical"
+
 /llms.txt
   Content-Type: text/markdown; charset=utf-8
 
