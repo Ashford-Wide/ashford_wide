@@ -68,6 +68,12 @@ disableKinds = ["taxonomy", "term"]
     mediaType = "text/markdown"
     isPlainText = true
     noUgly = true
+  # Hugo's built-in iCalendar format, renamed to calendar.ics and served over
+  # https:// (the default webcal:// breaks absolute links). Enabled only on the
+  # events section, via outputs in content/events/_index.md.
+  [outputFormats.calendar]
+    baseName = "calendar"
+    protocol = "https://"
   [outputFormats.LLMSTXT]
     mediaType = "text/plain"
     isPlainText = true
