@@ -6,6 +6,8 @@ endTime: "15:00"
 location: "Thomas Knyvett College"
 placeId: "ChIJVemU6VdxdkgRjXqD0NsBJV4"
 description: "It’s officially spring time in Ashford & we are proud to present the Spring Craft Fair!"
+freeEvent: true
+performer: true
 ---
 
 On Saturday 2nd April, we will be holding a Craft Fair filled to the brim with local artists and crafters with their awesome creations for sale!
