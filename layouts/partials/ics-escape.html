@@ -1,0 +1,7 @@
+{{- /* Escapes an iCalendar TEXT value (RFC 5545 §3.3.11). Backslash first. */ -}}
+{{- $s := replace . "\\" "\\\\" -}}
+{{- $s = replace $s ";" "\\;" -}}
+{{- $s = replace $s "," "\\," -}}
+{{- $s = replace $s "\r\n" "\\n" -}}
+{{- $s = replace $s "\n" "\\n" -}}
+{{- return $s -}}
