@@ -6,6 +6,8 @@ endTime: "16:00"
 location: Ashford Recreation Ground, Clockhouse Lane
 placeId: "ChIJW0gDfQRzdkgRDwv9vDJo0Uk"
 description: Join us as we support Ashford Rotary Club at their annual Classic Vehicle Rally!
+freeEvent: true
+performer: true
 ---
 
 Join us for Ashford Rotary Club's Classic Vehicle Rally on Sunday 3rd September 2023.
