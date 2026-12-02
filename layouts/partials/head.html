@@ -21,6 +21,11 @@
 {{- with .OutputFormats.Get "markdown" }}
 <link rel="alternate" type="text/markdown" href="{{ .Permalink }}">
 {{- end }}
+{{- with (site.GetPage "/events").OutputFormats.Get "calendar" }}
+{{- if or $.IsHome (eq $.Section "events") }}
+<link rel="alternate" type="text/calendar" title="{{ site.Title }} events" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}
 {{- if .IsHome }}
 <link rel="alternate" type="text/markdown" href="{{ "llms.txt" | absURL }}">
 {{- end }}
