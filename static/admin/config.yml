@@ -33,14 +33,18 @@ collections:
     slug:
       template: "{{slug}}"
       editable: [create]
-    summary: "{{title}} {{draft | ternary('(draft)', '')}}"
+    summary: "{{title}} {{draft | ternary('(draft)', '')}} {{cancelled | ternary('(cancelled)', '')}}"
     view_filters:
       - label: Drafts
         field: draft
         pattern: "true"
+      - label: Cancelled
+        field: cancelled
+        pattern: "true"
     fields:
       - { label: Title, name: title, widget: string, maxlength: 60 }
       - { label: Draft, name: draft, widget: boolean, default: false, required: false }
+      - { label: Cancelled, name: cancelled, widget: boolean, default: false, required: false, hint: "Shows a Cancelled badge on the event and in listings, and tells search engines it's cancelled" }
       - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
       - { label: Start Time, name: startTime, widget: string, hint: "24hr format, e.g. 10:00", required: false }
       - { label: End Time, name: endTime, widget: string, hint: "24hr format, e.g. 14:00", required: false }
