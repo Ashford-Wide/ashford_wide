@@ -1,0 +1,31 @@
+{{- /*
+  BreadcrumbList schema (Home › Section › Page). Schema only — no visible
+  breadcrumb is rendered. Ancestors without a URL are skipped, which drops
+  the year folders (content/events/2026/ etc.) that are set to render: never.
+*/ -}}
+{{- if in (slice "page" "section") .Kind -}}
+  {{- $crumbs := slice (dict "name" .Site.Title "url" .Site.Home.Permalink) -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- if and (not .IsHome) .Permalink -}}
+      {{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}
+
+  {{- $items := slice -}}
+  {{- range $i, $c := $crumbs -}}
+    {{- $items = $items | append (dict
+      "@type" "ListItem"
+      "position" (add $i 1)
+      "name" $c.name
+      "item" $c.url
+    ) -}}
+  {{- end -}}
+
+  {{- $schema := dict
+    "@context" "https://schema.org"
+    "@type" "BreadcrumbList"
+    "itemListElement" $items
+  -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- end -}}
