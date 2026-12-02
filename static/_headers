@@ -16,6 +16,9 @@
 /llms.txt
   Content-Type: text/markdown; charset=utf-8
 
+/events/calendar.ics
+  Content-Type: text/calendar; charset=utf-8
+
 /
   Link: </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"
 
@@ -31,9 +34,13 @@
 /images/*.avif
   Cache-Control: public, max-age=31536000, immutable
 
+# Vary: Accept — a Cloudflare URL Rewrite Rule serves index.md in place of the
+# HTML page when a request sends Accept: text/markdown (docs/technical/seo.md),
+# so any cache between us and the client must key on Accept.
 /*
   Content-Security-Policy: script-src 'self' 'unsafe-inline' https://unpkg.com https://www.youtube.com https://www.instagram.com https://www.paypal.com https://www.paypalobjects.com; style-src 'self' 'unsafe-inline' https://unpkg.com; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' https: data: blob:; frame-src https://player.vimeo.com https://www.youtube.com https://www.youtube-nocookie.com https://www.instagram.com https://www.paypal.com https://forms.cloud.microsoft; default-src 'self'; manifest-src 'self' blob:; connect-src 'self' data: https://unpkg.com https://api.github.com https://www.paypal.com https://api.paypal.com https://aw-auth.ashford-wide.workers.dev https://www.githubstatus.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com; frame-ancestors 'none';
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Vary: Accept
