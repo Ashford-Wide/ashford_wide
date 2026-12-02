@@ -1,0 +1,21 @@
+{{- /*
+  Returns the page's SEO title and canonical URL, shared by head.html and
+  opengraph.html. On paginated list pages (/news/page/2/ etc.) the canonical
+  must be the current page, not the section root, and the title needs a page
+  number so each page is distinct.
+
+  .Paginator can't be used here: head.html renders before the list template
+  calls .Paginate with its filtered page set, and Hugo refuses to build a
+  second, different paginator. So paginated sections go through the shared
+  news-paginator.html partial, which both places call with identical input.
+*/ -}}
+{{- $title := cond .IsHome (printf "%s — %s" .Site.Title .Site.Params.description) (printf "%s | %s" .Title .Site.Title) -}}
+{{- $url := .Permalink -}}
+{{- if and .IsSection (eq .Section "news") -}}
+  {{- $pager := partial "news-paginator.html" . -}}
+  {{- if gt $pager.PageNumber 1 -}}
+    {{- $title = printf "%s – Page %d | %s" .Title $pager.PageNumber .Site.Title -}}
+    {{- $url = $pager.URL | absURL -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "title" $title "url" $url) -}}
