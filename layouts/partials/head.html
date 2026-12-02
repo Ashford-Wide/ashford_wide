@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ .Site.Title }} — {{ .Site.Params.description }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+{{- $seo := partial "seo-meta.html" . }}
+<title>{{ $seo.title }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 {{ $css := resources.Get "css/main.css" | postCSS }}
 {{ if hugo.IsProduction }}
@@ -15,7 +16,7 @@
 {{- end -}}
 <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-<link rel="canonical" href="{{ .Permalink }}">
+<link rel="canonical" href="{{ $seo.url }}">
 <link rel="alternate" type="application/atom+xml" title="{{ .Site.Title }}" href="{{ .Site.BaseURL }}index.xml">
 {{- with .OutputFormats.Get "markdown" }}
 <link rel="alternate" type="text/markdown" href="{{ .Permalink }}">
@@ -26,4 +27,4 @@
 {{ with .Site.Params.facebookDomainVerification }}<meta name="facebook-domain-verification" content="{{ . }}">{{ end }}
 {{ with .Site.Params.bingDomainVerification }} <meta name="msvalidate.01" content="{{ . }}">{{ end }}
 {{ partial "opengraph.html" . }}
-{{ if .IsHome }}{{ partial "jsonld/org.html" . }}{{ end }}
+{{ if .IsHome }}{{ partial "jsonld/org.html" . }}{{ else }}{{ partial "jsonld/breadcrumb.html" . }}{{ end }}
