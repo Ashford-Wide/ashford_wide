@@ -6,6 +6,8 @@ endTime: "20:00"
 location: "Church Road, Ashford"
 placeId: "EhtDaHVyY2ggUmQsIEFzaGZvcmQgVFcxNSwgVUsiLiosChQKEgkVB5VT-XN2SBHDNnVzHMWESBIUChIJ_-U8NRV0dkgRo93ZSnMQVAk"
 description: "Ashford Christmas Market returns joined by Staines and Lammas brass band for our carol singing"
+freeEvent: true
+performer: true
 ---
 
 Ashford Christmas Market returns on Wednesday 4 December 5–8pm in Church Road, Ashford. We are joined by Staines and Lammas brass band for our carol singing, and Jimmy Kent will be leading some old-time Christmassy swing tunes for you all to listen too with your mulled wine.
