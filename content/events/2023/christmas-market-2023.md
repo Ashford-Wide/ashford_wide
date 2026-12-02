@@ -6,6 +6,8 @@ endTime: "20:00"
 location: "Church Road, Ashford"
 placeId: "EhtDaHVyY2ggUmQsIEFzaGZvcmQgVFcxNSwgVUsiLiosChQKEgkVB5VT-XN2SBHDNnVzHMWESBIUChIJ_-U8NRV0dkgRo93ZSnMQVAk"
 description: "Ashford Christmas Market returns with Staines and Lammas Band, Santa, stalls, food, and more!"
+freeEvent: true
+performer: true
 ---
 
 Ashford Christmas Market returns on Wednesday 6th December 2023, from 5pm–8pm.
