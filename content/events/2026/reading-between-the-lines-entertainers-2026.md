@@ -10,6 +10,13 @@ placeId: "ChIJITGPxVVxdkgRbQ1zOlaxA3U"
 description: "A farce set at Old Rectory Cottage with a hilarious set of characters is on sale now!"
 image: "/images/events/reading-between-the-lines.jpg"
 imageAspect: square
+performer: true
+ticketUrl: "https://sthildasentertainers.com/box-office/"
+tickets:
+  - name: "Adult"
+    price: 12
+  - name: "Concession"
+    price: 10
 ---
 
 St Hilda's Entertainers present "Reading Between the Lines", a farce set at Old Rectory Cottage with a hilarious set of characters is on sale now!
