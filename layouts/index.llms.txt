@@ -1,29 +1,81 @@
+{{- /*
+  /llms.txt (https://llmstxt.org). Agents often read only this file, so it
+  answers the common questions directly (who, where, what's on, contact)
+  and links the markdown version of each page for the rest. Upcoming events
+  are listed in full and refresh with the daily rebuild.
+*/ -}}
+{{- define "mdlink" -}}
+{{- $url := .RelPermalink | absURL -}}
+{{- with .OutputFormats.Get "markdown" }}{{ $url = .Permalink }}{{ end -}}
+[{{ .Title }}]({{ $url }})
+{{- end -}}
+
+{{- $events := where .Site.RegularPages "Section" "events" -}}
+{{- $upcoming := where $events ".Date" "gt" (now.AddDate 0 0 -1) -}}
+{{- $news := (where .Site.RegularPages "Section" "news").ByDate.Reverse -}}
 # {{ .Site.Title }}
 
-> {{ .Site.Params.description }}
+> {{ .Site.Params.description }}. {{ .Site.Title }} is a non-profit community organisation in Ashford, Surrey, England (Borough of Spelthorne, TW15), bringing together residents, businesses, community groups and town events.
 
-Ashford Wide is a community organisation in Ashford, Surrey. This file indexes the site's content as plain markdown for agents and other automated readers — every linked page also has an equivalent HTML version at the same path.
+Every page below has an HTML version at the same path without `index.md`. All times are UK local time.
 
-## Key pages
-{{ range (slice "/about/" "/business-directory/" "/membership/" "/contact/") }}
-{{- $p := $.Site.GetPage . -}}
-{{- if $p }}
-{{- $mdURL := "" -}}
-{{- with $p.OutputFormats.Get "markdown" }}{{ $mdURL = .Permalink }}{{ end -}}
-- [{{ $p.Title }}]({{ $mdURL }}){{ with $p.Description }} — {{ . }}{{ end }}
+## Key facts
+
+- **Location:** Ashford, Surrey, in the Borough of Spelthorne, near Heathrow. Not Ashford in Kent.
+- **What we do:** run town events such as the Christmas market and Remembrance Sunday, put up flags along the high street through the year, and support local businesses through membership and a business directory.
+- **Funding:** donations, grants and memberships.
+{{- with .Site.Params.foundingDate }}
+- **Founded:** {{ . }}
 {{- end }}
-{{ end }}
-
-## Sections
-{{ range (slice "news" "events") }}
-{{- $s := $.Site.GetPage (printf "/%s" .) -}}
-{{- if $s }}
-{{- $mdURL := "" -}}
-{{- with $s.OutputFormats.Get "markdown" }}{{ $mdURL = .Permalink }}{{ end -}}
-- [{{ $s.Title }}]({{ $mdURL }})
+{{- with .Site.Params.companyNumber }}
+- **Company number:** {{ . }} (Companies House, England and Wales)
 {{- end }}
+{{- with .Site.Params.email }}
+- **Contact:** {{ . }}{{ with $.Site.Params.businessEmail }} (business enquiries: {{ . }}){{ end }}
+{{- end }}
+{{- $social := slice -}}
+{{- range (slice "facebook" "instagram" "linkedin" "twitter") -}}
+  {{- with index $.Site.Params . }}{{ $social = $social | append . }}{{ end -}}
+{{- end }}
+{{- with $social }}
+- **Social:** {{ delimit . ", " }}
+{{- end }}
+
+## Upcoming events
+{{ with $upcoming }}
+{{- range .ByDate }}
+{{- $status := partial "event-status.html" . }}
+- {{ template "mdlink" . }} — {{ .Date.Format "Monday 2 January 2006" }}{{ $end := .Params.endTime }}{{ with .Params.startTime }}, {{ . }}{{ with $end }}–{{ . }}{{ end }}{{ end }}{{ with .Params.location }}, {{ . }}{{ end }}{{ if ne $status.label "Upcoming" }} — **{{ $status.label }}**{{ end }}{{ with .Description }}. {{ . }}{{ end }}
+{{- end }}
+{{- else }}
+No events are currently scheduled. Check back soon.
+{{- end }}
+{{ with (site.GetPage "/events").OutputFormats.Get "calendar" }}
+All events, past and upcoming, are also available as an iCalendar feed: {{ .Permalink }}
 {{ end }}
+## Pages
+{{ range (slice "/about" "/contact" "/support" "/volunteer" "/membership" "/business-directory" "/sponsorship" "/stallholders" "/town-flags" "/aed-locations" "/safeguarding") }}
+{{- with $.Site.GetPage . }}
+- {{ template "mdlink" . }}{{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
+{{- end }}
+
+## Remembrance
+{{ with .Site.GetPage "/remembrance-day" }}
+- {{ template "mdlink" . }}{{ with .Description }}: {{ . }}{{ end }}
+{{- range .RegularPages }}
+- {{ template "mdlink" . }}{{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
+{{- end }}
 
 ## Search
 
-Full-text search across the site is available at `{{ "/.well-known/search" | absURL }}?q=<query>` (GET), or via `QUERY {{ "/.well-known/search" | absURL }}` with the query in the request body. Results are excerpts from site pages, returned as markdown with relevance scores.
+Full-text search across the site is available at `{{ "/.well-known/search" | absURL }}?q=<query>` (GET), or via `QUERY {{ "/.well-known/search" | absURL }}` with the query in the request body. Results are excerpts from site pages, returned as markdown with relevance scores. Results can include past events, so check the date.
+
+## Optional
+
+- {{ with .Site.GetPage "/events" }}{{ template "mdlink" . }}{{ end }}: upcoming and past events
+- {{ with .Site.GetPage "/news" }}{{ template "mdlink" . }}{{ end }}: all news articles, newest first
+{{- range first 10 $news }}
+- {{ template "mdlink" . }} ({{ .Date.Format "2 January 2006" }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
