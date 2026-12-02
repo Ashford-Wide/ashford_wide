@@ -12,6 +12,8 @@ description: Join Ashford Wide and Mr Bubbles are fundraising for Ashford's Chri
 image: /images/events/classic-cars.jpg
 imageAspect: 16:9
 cancelled: false
+freeEvent: true
+performer: true
 ---
 
 Join Ashford Wide and Mr Bubbles at our game stall at Ashford Rotary's Classic Car Show - the bubbles are free fun for all, but we are fundraising for Ashford's Christmas Lights 🎄
