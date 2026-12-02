@@ -1,0 +1,73 @@
+{{- /*
+  /events/calendar.ics: every event as an iCalendar (RFC 5545) feed, for
+  calendar subscriptions and machine readers. Lines are collected into a
+  slice, folded, then joined with CRLF as the spec requires.
+
+  Times in front matter are UK local; they're converted to UTC so no
+  VTIMEZONE block is needed. Events without a valid startTime are all-day.
+*/ -}}
+{{- $host := (urls.Parse site.BaseURL).Host -}}
+{{- $lines := slice
+  "BEGIN:VCALENDAR"
+  "VERSION:2.0"
+  (printf "PRODID:-//%s//Events//EN" site.Title)
+  "CALSCALE:GREGORIAN"
+  "METHOD:PUBLISH"
+  (printf "X-WR-CALNAME:%s events" site.Title)
+  "X-WR-CALDESC:Community events in Ashford\\, Surrey"
+  "X-WR-TIMEZONE:Europe/London"
+  "REFRESH-INTERVAL;VALUE=DURATION:PT12H"
+  "X-PUBLISHED-TTL:PT12H"
+-}}
+
+{{- range (where site.RegularPages "Section" "events").ByDate -}}
+  {{- $status := partial "event-status.html" . -}}
+  {{- $day := .Date.Format "2006-01-02" -}}
+  {{- $start := "" -}}
+  {{- $end := "" -}}
+  {{- with .Params.startTime -}}
+    {{- if findRE `^\d{1,2}:\d{2}$` . -}}
+      {{- $start = time.AsTime (printf "%sT%05s:00" $day .) "Europe/London" -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with and $start .Params.endTime -}}
+    {{- if findRE `^\d{1,2}:\d{2}$` . -}}
+      {{- $end = time.AsTime (printf "%sT%05s:00" $day .) "Europe/London" -}}
+      {{- /* An end time at or before the start means it runs past midnight */ -}}
+      {{- if not ($end.After $start) }}{{ $end = $end.AddDate 0 0 1 }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $summary := .Title -}}
+  {{- if eq $status.ics "CANCELLED" }}{{ $summary = printf "CANCELLED: %s" $summary }}{{ end -}}
+
+  {{- $lines = $lines | append "BEGIN:VEVENT" -}}
+  {{- $lines = $lines | append (printf "UID:%s@%s" (replace (strings.Trim .RelPermalink "/") "/" "-") $host) -}}
+  {{- $lines = $lines | append (printf "DTSTAMP:%s" (.Lastmod.UTC.Format "20060102T150405Z")) -}}
+  {{- if $start -}}
+    {{- $lines = $lines | append (printf "DTSTART:%s" ($start.UTC.Format "20060102T150405Z")) -}}
+    {{- with $end }}{{ $lines = $lines | append (printf "DTEND:%s" (.UTC.Format "20060102T150405Z")) }}{{ end -}}
+  {{- else -}}
+    {{- $lines = $lines | append (printf "DTSTART;VALUE=DATE:%s" (.Date.Format "20060102")) -}}
+    {{- $lines = $lines | append (printf "DTEND;VALUE=DATE:%s" ((.Date.AddDate 0 0 1).Format "20060102")) -}}
+  {{- end -}}
+  {{- $lines = $lines | append (printf "SUMMARY:%s" (partial "ics-escape.html" $summary)) -}}
+  {{- with .Params.location -}}
+    {{- $loc := . -}}
+    {{- /* Always place it in Ashford, Surrey so it can't be mistaken for Ashford, Kent */ -}}
+    {{- if not (strings.Contains $loc "Ashford") }}{{ $loc = printf "%s, Ashford" $loc }}{{ end -}}
+    {{- if not (strings.Contains $loc "Surrey") }}{{ $loc = printf "%s, Surrey" $loc }}{{ end -}}
+    {{- $lines = $lines | append (printf "LOCATION:%s" (partial "ics-escape.html" $loc)) -}}
+  {{- end -}}
+  {{- $desc := .Permalink -}}
+  {{- with .Description }}{{ $desc = printf "%s\n\n%s" . $desc }}{{ end -}}
+  {{- $lines = $lines | append (printf "DESCRIPTION:%s" (partial "ics-escape.html" $desc)) -}}
+  {{- $lines = $lines | append (printf "URL:%s" .Permalink) -}}
+  {{- $lines = $lines | append (printf "STATUS:%s" $status.ics) -}}
+  {{- $lines = $lines | append "END:VEVENT" -}}
+{{- end -}}
+
+{{- $lines = $lines | append "END:VCALENDAR" -}}
+{{- $folded := slice -}}
+{{- range $lines }}{{ $folded = $folded | append (partial "ics-fold.html" .) }}{{ end -}}
+{{- delimit $folded "\r\n" -}}{{ "\r\n" -}}
