@@ -25,7 +25,13 @@ cancelled: true             # optional — defaults to false; marks the event as
 eventStatus: EventCancelled # optional — overrides default EventScheduled
 attendanceMode: OnlineEventAttendanceMode  # optional — overrides default OfflineEventAttendanceMode
 freeEvent: true              # optional — defaults to false; marks the event as free in the schema.org output
-publishDate: 2026-06-01      # optional — used as offers.validFrom when freeEvent is true; defaults to `date` if omitted
+ticketUrl: "https://example.com/box-office"  # optional — where tickets are sold; used as offers.url for paid events
+tickets:                     # optional — one entry per price tier for paid events; ignored if freeEvent is true
+  - name: "Adult"
+    price: 12
+  - name: "Concession"
+    price: 10
+publishDate: 2026-06-01      # optional — used as offers.validFrom for free or ticketed events; defaults to `date` if omitted
 performer: true              # optional — defaults to false; adds a `performer` to the schema.org output, same value as `organizer`
 ---
 ```
@@ -43,6 +49,8 @@ The `date` field drives all event filtering. The events list template splits eve
 `attendanceMode` accepts values defined by [Schema.org/EventAttendanceModeEnumeration](https://schema.org/EventAttendanceModeEnumeration) (e.g. `OfflineEventAttendanceMode`, `OnlineEventAttendanceMode`, `MixedEventAttendanceMode`).
 
 `freeEvent: true` adds an `offers` object to the schema.org output with `price: "0"`, `priceCurrency: "GBP"`, and `availability: https://schema.org/InStock` — use it for events that are free to attend and require no ticketing. Not yet exposed as a field in the Sveltia CMS editor; add it directly in the Markdown front matter.
+
+`tickets` is for paid events. Each entry becomes its own `Offer` in the schema.org `offers` array, with `price` (formatted to two decimal places), `priceCurrency: "GBP"`, `availability: https://schema.org/InStock`, and the tier's `name`. `offers.url` is `ticketUrl` if set, otherwise the event page. Leave out `freeEvent` (or set it to `false`) when using `tickets`, because `freeEvent: true` takes precedence. Not yet exposed as a field in the Sveltia CMS editor; add it directly in the Markdown front matter.
 
 `offers.validFrom` is set from Hugo's standard `publishDate` field — set `publishDate` to the date the event was announced/published if you want this accurate; if omitted, it falls back to `date` (the event date itself).
 
