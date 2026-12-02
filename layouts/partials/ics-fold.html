@@ -1,0 +1,18 @@
+{{- /*
+  Folds one iCalendar content line so no physical line exceeds 75 octets
+  (RFC 5545 §3.1). Splits between UTF-8 characters, never inside one;
+  continuation lines start with a single space. Returns the folded string.
+*/ -}}
+{{- $out := "" -}}
+{{- $cur := "" -}}
+{{- $limit := 75 -}}
+{{- range split . "" -}}
+  {{- if gt (add (len $cur) (len .)) $limit -}}
+    {{- $out = printf "%s%s\r\n " $out $cur -}}
+    {{- $cur = . -}}
+    {{- $limit = 74 -}}
+  {{- else -}}
+    {{- $cur = printf "%s%s" $cur . -}}
+  {{- end -}}
+{{- end -}}
+{{- return (printf "%s%s" $out $cur) -}}
