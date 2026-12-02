@@ -8,6 +8,8 @@ endTime: "16:00"
 location: "Ashford Park Primary School"
 placeId: "ChIJTbdyxlZxdkgRJ66kcD3vbAg"
 description: "Ashford Park Primary School's Summer Fayre returns for 2026!"
+freeEvent: true
+performer: true
 ---
 
 ## What's on
