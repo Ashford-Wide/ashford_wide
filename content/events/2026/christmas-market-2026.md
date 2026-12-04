@@ -39,7 +39,7 @@ Please be aware certain roads and parking spaces will be unavailable to vehicle 
 
 Over £500 of prizes to be won, donated by our wonderful high street businesses. Buy 1 ticket for £1 or bundle up with 5 tickets for £4.
 
-Buy tickets online until 3rd December and at our Christmas Market on 2nd December. Winners announced on Friday 4th December.
+Santa’s selected winners will be announced on Friday 4th December, and we'll be in touch if through the email or phone you provided. If we can’t make contact in 14 days we will redraw for the ticket.
 
 For more information, and to buy your fundraiser tickets, visit our [Christmas Fundraiser page](/christmas-fundraiser/).
 
