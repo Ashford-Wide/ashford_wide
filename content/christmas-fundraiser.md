@@ -26,29 +26,7 @@ Get your tickets today to be entered to the Ashford Wide Christmas Community Fun
 
 And many other smaller items to take home this Christmas!
 
-Get your entries in online until the 3rd December, and in-person at [our Christmas Market](/events/christmas-market-2026/) on the 2nd December!
-
-Santa’s selected winners will be announced on Friday 4th December.
-
-Get 1 ticket for £1 or bundle up with 5 tickets for £4.
-
-## Buying a ticket
-
-Instructions for buying a ticket online:
-
-- You must be over 18
-- Make a PayPal payment using the button below by inputting the total price you want to buy
-- We’ll use your contact information from PayPal to get in touch if your numbers are selected.
-- Email [{{< param "email" >}}](mailto:{{< param "email" >}}) for more information or for other ways to pay.
-- Ashford Wide is a registered non-profit with all proceeds going back into our community work.
-
-Email [{{< param "email" >}}](mailto:{{< param "email" >}}) for more information or for other ways to pay.
-
-Ashford Wide is a registered non-profit with all proceeds going back into our community work.
-
-### Pay for your tickets
-
-{{< paypal-raffle >}}
+Santa’s selected winners will be announced on Friday 4th December, and we'll be in touch if through the email or phone you provided. If we can’t make contact in 14 days we will redraw for the ticket
 
 If you have any questions about the fundraiser, please email [{{< param "email" >}}](mailto:{{< param "email" >}}).
 
@@ -66,5 +44,3 @@ If you have any questions about the fundraiser, please email [{{< param "email" 
 10. You will receive a confirmation email confirming your entries once you have made payment.
 
 By submitting payment with PayPal, you confirm that you have read and agree to these Terms & Conditions.
-
-Please contact [{{< param "email" >}}](mailto:{{< param "email" >}}) for other ways to pay. Entry tickets are also available in person at the Christmas Market on the 2nd December.
