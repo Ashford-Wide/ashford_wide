@@ -46,7 +46,7 @@ Some agent-facing behaviour is configured in the Cloudflare dashboard for the `a
 |---|---|---|
 | `daily-rebuild.yml` | Daily at 2am UTC + manual | Triggers Cloudflare Pages rebuild so event dates stay current |
 | `a11y.yml` | Push/PR to `main` | Runs WCAG 2.2 AA accessibility tests |
-| `update.yml` | Daily at 7am UTC + manual | Upgrades npm packages and opens a PR |
+| `update.yml` | Weekly, Mondays at 7am UTC + manual | Upgrades npm packages and opens a PR |
 
 ## CMS (Sveltia)
 
