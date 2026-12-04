@@ -26,7 +26,7 @@ Get your tickets today to be entered to the Ashford Wide Christmas Community Fun
 
 And many other smaller items to take home this Christmas!
 
-Santa’s selected winners will be announced on Friday 4th December, and we'll be in touch if through the email or phone you provided. If we can’t make contact in 14 days we will redraw for the ticket
+Santa’s selected winners will be announced on Friday 4th December, and we'll be in touch if through the email or phone you provided. If we can’t make contact in 14 days we will redraw for the ticket.
 
 If you have any questions about the fundraiser, please email [{{< param "email" >}}](mailto:{{< param "email" >}}).
 
