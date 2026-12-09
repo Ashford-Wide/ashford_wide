@@ -1,11 +1,20 @@
 {{- $pages := slice -}}
 {{- if .IsHome -}}
-    {{- $pages = .Site.RegularPages -}}
+    {{- /* Home feed carries only time-based content, not standalone pages */ -}}
+    {{- $pages = where .Site.RegularPages "Section" "in" (slice "news" "events") -}}
 {{- else if .IsSection -}}
     {{- $pages = .RegularPagesRecursive -}}
 {{- else -}}
     {{- $pages = .Pages -}}
 {{- end -}}
+{{- /* Undated pages (e.g. business-directory) would render as 0001-01-01, which feed consumers reject */ -}}
+{{- $dated := slice -}}
+{{- range $pages -}}
+    {{- if not .Date.IsZero -}}
+        {{- $dated = $dated | append . -}}
+    {{- end -}}
+{{- end -}}
+{{- $pages = $dated -}}
 {{- $limit := .Site.Config.Services.RSS.Limit -}}
 {{- if ge $limit 1 -}}
     {{- $pages = $pages | first $limit -}}
