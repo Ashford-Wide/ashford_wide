@@ -1,0 +1,33 @@
+{{- /* One directory card. Context: a businesses.yaml entry, optionally with a nested `businesses` list of co-located businesses. */ -}}
+{{- $items := .businesses -}}
+{{- if not $items -}}{{- $items = slice . -}}{{- end -}}
+{{- $isGroup := gt (len $items) 1 -}}
+<div class="biz-card bg-white border border-border rounded overflow-hidden flex flex-col transition-all duration-200 hover:shadow-lg" data-category="{{ .category | urlize }}">
+  {{ if $isGroup }}
+  <div class="px-5 pt-4 pb-2 bg-ui-light border-b border-ui-subtle flex items-center gap-4">
+    {{ range $items }}
+    {{ if .logo }}{{ partial "image.html" (dict "src" .logo "alt" .name "class" "h-12 w-auto object-contain" "width" 300) }}{{ end }}
+    {{ end }}
+  </div>
+  {{ else }}
+  {{ if .logo }}
+  <div class="px-5 pt-4 pb-2 bg-ui-light border-b border-ui-subtle flex items-center">
+    {{ partial "image.html" (dict "src" .logo "alt" .name "class" "h-12 w-auto object-contain" "width" 300) }}
+  </div>
+  {{ end }}
+  {{ end }}
+  <div class="p-5 flex-1 flex flex-col gap-2">
+    {{ with .category }}<span class="inline-block text-badge font-bold uppercase tracking-wider text-muted bg-ui-subtle py-[0.15rem] px-2 rounded w-fit">{{ . }}</span>{{ end }}
+    <div class="flex-1 flex flex-col gap-2">
+      {{ range $i, $biz := $items }}
+      {{ if gt $i 0 }}<hr class="my-2 border-ui-subtle">{{ end }}
+      {{ partial "business-directory-item.html" $biz }}
+      {{ end }}
+    </div>
+    <ul class="flex flex-col gap-1 mt-1 p-0 list-none">
+      {{ with .address }}<li class="flex items-start gap-1.5 text-fine text-muted">
+        <svg class="shrink-0 mt-[0.1em]" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+        {{ . }}</li>{{ end }}
+    </ul>
+  </div>
+</div>
