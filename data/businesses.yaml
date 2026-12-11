@@ -263,6 +263,21 @@ businesses:
     linkedin: ''
     x: ''
     logo: /images/businesses/the_uniform_guy.png
+  - name: it'seeze Ashford
+    category: Web Design
+    national: true
+    description: Web design in Kent. Nationally recommended, personally delivered. Meet your local consultant who gets you and helps you attract and connect with customers.
+    website: https://www.itseeze-ashford.co.uk/
+    telephone: '01233 800257'
+    mobile: ''
+    email: ''
+    address: Kent House 81 Station Rd Ashford Kent TN23 1PP
+    placeId: 'ChIJkyonC0gR30cRc5bXWf_ObUk'
+    facebook: 'https://www.facebook.com/ragewebdesign'
+    instagram: 
+    linkedin: 'https://www.linkedin.com/in/nicholastempleton/'
+    x: ''
+    logo: /images/businesses/itseeze-ashford.svg
   - name: Professional Energy Solutions
     category: Energy
     description: |-

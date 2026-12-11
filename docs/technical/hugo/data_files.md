@@ -20,6 +20,7 @@ Drives the `/business-directory/` page. Fields:
 | `email` | string | no |
 | `address` | string | no |
 | `placeId` | string | no — Google Maps Place ID |
+| `national` | boolean | no — `true` lists the member under a separate "National Business Members" heading below the main grid, for members based outside Ashford, Surrey |
 | `facebook` | string (URL) | no |
 | `instagram` | string (URL) | no |
 | `linkedin` | string (URL) | no |
