@@ -265,6 +265,7 @@ businesses:
     logo: /images/businesses/the_uniform_guy.png
   - name: it'seeze Ashford
     category: Web Design
+    national: true
     description: Web design in Kent. Nationally recommended, personally delivered. Meet your local consultant who gets you and helps you attract and connect with customers.
     website: https://www.itseeze-ashford.co.uk/
     telephone: '01233 800257'
