@@ -3,6 +3,10 @@
 {{- $seo := partial "seo-meta.html" . }}
 <title>{{ $seo.title }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+<meta name="geo.region" content="GB-SRY">
+<meta name="geo.placename" content="Ashford, Surrey">
+<meta name="geo.position" content="51.4330;-0.4620">
+<meta name="ICBM" content="51.4330, -0.4620">
 {{ $css := resources.Get "css/main.css" | postCSS }}
 {{ if hugo.IsProduction }}
   {{ $css = $css | minify | fingerprint }}
