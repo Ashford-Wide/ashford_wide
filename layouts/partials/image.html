@@ -11,7 +11,14 @@
 {{- $assetPath := $src | strings.TrimPrefix "/" -}}
 {{- $img := resources.Get $assetPath -}}
 
-{{- if $img -}}
+{{- if and $img (eq $img.MediaType.SubType "svg") -}}
+  {{/* SVGs are vector — Hugo can't resize or convert them, so serve as-is */}}
+  {{- if $urlOnly -}}
+    {{- $img.RelPermalink -}}
+  {{- else -}}
+    <img src="{{ $img.RelPermalink }}" alt="{{ $alt }}"{{ with $class }} class="{{ . }}"{{ end }} loading="{{ $loading }}">
+  {{- end -}}
+{{- else if $img -}}
   {{- $qSuffix := "" -}}
   {{- with $quality }}{{- $qSuffix = printf " q%d" . -}}{{- end -}}
   {{/* Cap unsized output at 2000px wide — full-res AVIF encodes of large photos exhaust memory */}}
