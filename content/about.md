@@ -7,7 +7,7 @@ lastmod: 2026-07-10
 
 ## Who We Are
 
-Ashford Wide is Ashford’s main community organisation. We’re a non-profit community group bringing together residents, businesses, community groups and town events in Ashford, West Surrey (Middlesex). 
+Ashford Wide is Ashford’s main community organisation. We’re a non-profit community group bringing together residents, businesses, community groups and town events in Ashford, Surrey. 
 
 ## Working together for a better Ashford
 
