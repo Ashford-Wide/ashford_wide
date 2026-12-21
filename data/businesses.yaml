@@ -263,6 +263,19 @@ businesses:
     linkedin: ''
     x: ''
     logo: /images/businesses/the_uniform_guy.png
+  - name: Staines Rugby
+    category: Sports
+    description: Join The Swans for local rugby matches and both senior and youth teams. Join the gym and clubhouse and check out their event spaces available to book now.
+    website: https://www.stainesrugby.uk/
+    telephone: '020 8890 3051'
+    mobile: ''
+    email: ''
+    placeId: 'ChIJU51zln1zdkgRixYow_0MizU'
+    facebook: ''
+    instagram: https://www.instagram.com/stainesrugby
+    linkedin: ''
+    x: https://twitter.com/StainesRugby
+    logo: /images/businesses/staines-rugby.png
   - name: it'seeze Ashford
     category: Web Design
     national: true
